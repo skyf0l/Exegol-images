@@ -523,7 +523,8 @@ function install_openvpn() {
 function install_wireguard() {
   # CODE-CHECK-WHITELIST=add-aliases,add-history
   colorecho "Installing WireGuard"
-  fapt wireguard
+  # Not the "wireguard" metapackage: it pulls a kernel image for wireguard-modules, and containers use the host kernel
+  fapt wireguard-tools
 
   # If the script does NOT already contain the src_valid_mark check, apply the patch  (for older version)
   # shellcheck disable=SC2016
@@ -533,7 +534,7 @@ function install_wireguard() {
   fi
   add-test-command "wg-quick -h"
   local version
-  version="$(apt_version wireguard)"
+  version="$(apt_version wireguard-tools)"
   add-to-list "wireguard,${version},https://www.wireguard.com,WireGuard is an extremely simple yet fast and modern VPN that utilizes state-of-the-art cryptography"
 }
 
